@@ -7,13 +7,15 @@ execute:
 ---
 
 
-Our topic is about tuition and how this affects graduation rates in colleges. The data is from the Integrated Postsecondary Education Data System (IPEDS).
+Our topic is about tuition and how this affects graduation rates in colleges. The data is from the Integrated Postsecondary Education Data System (IPEDS). A potential weakness in our model could be that some students graduating may be completing their masters or bachelors degrees.
 
 
 ```{r}
 #| message: false
 library(tidyverse)
 library(primer.data)
+library(tidymodels)
+library(broom)
 ```
 
 ```{r}
