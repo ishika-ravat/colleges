@@ -1,0 +1,40 @@
+---
+title: "colleges"
+author: "Ishika Ravat"
+format: html
+execute:
+  echo: false
+---
+
+
+Our topic is about tuition and how this affects graduation rates in colleges. The data is from the Integrated Postsecondary Education Data System (IPEDS).
+
+
+```{r}
+#| message: false
+library(tidyverse)
+library(primer.data)
+```
+
+```{r}
+#| warning: false
+ggplot(colleges, aes(x = tuition, y = grad_rate)) +
+  geom_point(alpha = 0.4) +
+  geom_smooth(method = "loess", formula = "y ~ x", se = FALSE) +
+  labs(
+    title = "Graduation Rate vs. Tuition",
+    x = "Tuition",
+    y = "Graduation Rate"
+  )
+```
+
+```{r}
+#| cache: true
+x <- colleges %>%
+  select(tuition, grad_rate, selectivity) %>%
+  filter(tuition > 2) %>%
+  drop_na() %>%
+  mutate(selectivity = factor(selectivity, levels = c("Elite", "Highly Selective", "Moderately Selective", "Lowly Selective", "Non-selective")))
+```
+
+
